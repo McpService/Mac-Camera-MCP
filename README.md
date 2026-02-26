@@ -35,25 +35,16 @@ brew install ffmpeg
 
 ## 使用方法
 
-### 作为 MCP 服务运行
-
-```bash
-npm start
-```
-
-服务启动后，会通过 stdio 与 MCP 客户端通信。
-
-### 在 Claude Desktop 中配置
-
-在 Claude Desktop 的配置文件中添加：
 
 ```json
 {
   "mcpServers": {
-    "camera": {
-      "command": "node",
-      "args": ["/path/to/node-camera-mcp/src/index.js"],
-      "cwd": "/path/to/node-camera-mcp"
+    "Camera": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "camera-mcp"
+      ]
     }
   }
 }
@@ -130,70 +121,6 @@ npm start
 }
 ```
 
-#### 3. list_cameras - 列出摄像头
-
-```json
-{
-  "name": "list_cameras",
-  "arguments": {}
-}
-```
-
-**返回示例**:
-```json
-{
-  "success": true,
-  "cameras": [
-    {
-      "index": 0,
-      "name": "FaceTime HD Camera"
-    }
-  ],
-  "count": 1
-}
-```
-
-#### 4. check_dependencies - 检查依赖
-
-```json
-{
-  "name": "check_dependencies",
-  "arguments": {}
-}
-```
-
-**返回示例**:
-```json
-{
-  "imagesnap": {
-    "installed": true,
-    "installCommand": "brew install imagesnap",
-    "description": "用于快速拍照"
-  },
-  "ffmpeg": {
-    "installed": true,
-    "installCommand": "brew install ffmpeg",
-    "description": "用于拍照和录像"
-  },
-  "ready": true
-}
-```
-
-#### 5. cleanup_files - 清理旧文件
-
-```json
-{
-  "name": "cleanup_files",
-  "arguments": {
-    "outputDir": "./output",
-    "maxAge": 24
-  }
-}
-```
-
-**参数说明**:
-- `outputDir`: 输出目录路径（可选，默认 ./output）
-- `maxAge`: 文件最大保留时间（小时），默认 24 小时
 
 ## 权限说明
 
@@ -225,25 +152,6 @@ npm start
 2. 尝试降低视频质量预设
 3. 检查磁盘空间是否充足
 
-## 开发
-
-### 开发模式运行
-
-```bash
-npm run dev
-```
-
-### 代码结构说明
-
-- `src/index.js` - 主入口，处理进程信号和启动服务器
-- `src/mcp-server.js` - MCP 服务器实现，定义工具和资源
-- `src/camera.js` - 相机功能模块，封装拍照和录像逻辑
-
 ## 许可证
 
 MIT License
-
-## 作者
-
-- **Hamm** - Email: admin@hamm.cn
-- GitHub: [@HammCn](https://github.com/HammCn)

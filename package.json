@@ -1,12 +1,11 @@
 {
-  "name": "node-camera-mcp",
+  "name": "camera-mcp",
   "version": "1.0.0",
-  "description": "Node.js MCP 服务，提供拍照和录像功能",
+  "description": "MCP 服务，提供拍照和录像功能",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "start": "node src/index.js"
   },
   "keywords": [
     "mcp",

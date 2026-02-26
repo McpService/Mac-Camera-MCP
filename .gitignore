@@ -35,3 +35,9 @@ npm-debug.log*
 # 构建输出
 dist/
 build/
+
+
+package-lock.json
+
+
+test-mcp.js

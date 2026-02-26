@@ -74,12 +74,13 @@ async function checkFFmpeg() {
 export async function listCameras() {
   try {
     // 使用 ffmpeg 获取摄像头列表
-    const { stderr } = await execAsync('ffmpeg -f avfoundation -list_devices true -i "" 2>&1 || true');
+    const { stdout, stderr } = await execAsync('ffmpeg -f avfoundation -list_devices true -i "" 2>&1 || true');
     const cameras = [];
-    
-    const lines = stderr.split('\n');
+    const output = stdout + stderr;
+
+    const lines = output.split('\n');
     let capturing = false;
-    
+
     for (const line of lines) {
       if (line.includes('AVFoundation video devices:')) {
         capturing = true;
@@ -89,16 +90,17 @@ export async function listCameras() {
         if (line.includes('AVFoundation audio devices:')) {
           break;
         }
+        // 匹配格式：[0] Device Name 或 [0] "Device Name"
         const match = line.match(/\[(\d+)\]\s*(.+)/);
         if (match) {
           cameras.push({
             index: parseInt(match[1]),
-            name: match[2].trim()
+            name: match[2].trim().replace(/^["']|["']$/g, '')
           });
         }
       }
     }
-    
+
     return cameras;
   } catch (error) {
     throw new Error(`获取摄像头列表失败：${error.message}`);
@@ -159,16 +161,16 @@ export async function takePhoto(options = {}) {
  */
 async function takePhotoWithFFmpeg(outputPath, cameraIndex, width, height) {
   const hasFFmpeg = await checkFFmpeg();
-  
+
   if (!hasFFmpeg) {
     throw new Error('未找到可用的拍照工具。请安装 imagesnap (brew install imagesnap) 或 ffmpeg (brew install ffmpeg)');
   }
 
   try {
-    // 使用 ffmpeg 截取单帧
+    // 使用 ffmpeg 截取单帧，添加 -framerate 参数以支持设备
     await execAsync(
-      `ffmpeg -f avfoundation -i "${cameraIndex}:0" ` +
-      `-frames:v 1 -q:v 2 -s ${width}x${height} "${outputPath}" -y 2>/dev/null`
+      `ffmpeg -f avfoundation -framerate 30 -i "${cameraIndex}:0" ` +
+      `-frames:v 1 -q:v 2 -s ${width}x${height} "${outputPath}" -y 2>&1`
     );
 
     return {
@@ -215,14 +217,8 @@ export async function startRecording(options = {}) {
   }
 
   // 构建 ffmpeg 命令
-  let command = `ffmpeg -f avfoundation -i "${cameraIndex}:0" `;
-  command += `-r ${fps} -preset ${quality} `;
-  
-  if (duration > 0) {
-    command += `-t ${duration} `;
-  }
-  
-  command += `-c:v libx264 -pix_fmt yuv420p "${outputPath}" -y 2>/dev/null`;
+  let command = `ffmpeg -f avfoundation -framerate ${fps} -i "${cameraIndex}:0" `;
+  command += `-t ${duration} -r ${fps} -preset ${quality} -c:v libx264 -pix_fmt yuv420p "${outputPath}" -y`;
 
   try {
     await execAsync(command);
