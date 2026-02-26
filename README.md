@@ -2,9 +2,9 @@
 
 Node.js MCP (Model Context Protocol) 服务，提供拍照和录像功能。
 
-[![npm version](https://img.shields.io/npm/v/node-camera-mcp.svg)](https://www.npmjs.com/package/node-camera-mcp)
-[![npm downloads](https://img.shields.io/npm/dm/node-camera-mcp.svg)](https://www.npmjs.com/package/node-camera-mcp)
-[![license](https://img.shields.io/npm/l/node-camera-mcp.svg)](https://github.com/HammCn/NodeCameraMCP/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/camera-mcp.svg)](https://www.npmjs.com/package/camera-mcp)
+[![npm downloads](https://img.shields.io/npm/dm/camera-mcp.svg)](https://www.npmjs.com/package/camera-mcp)
+[![license](https://img.shields.io/npm/l/camera-mcp.svg)](https://github.com/HammCn/NodeCameraMCP/blob/main/LICENSE)
 
 ## 功能特性
 
