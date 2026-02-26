@@ -4,6 +4,9 @@
   "description": "MCP 服务，提供拍照和录像功能",
   "main": "src/index.js",
   "type": "module",
+  "bin": {
+    "camera-mcp": "./src/index.js"
+  },
   "scripts": {
     "start": "node src/index.js"
   },
