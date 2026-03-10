@@ -1,6 +1,6 @@
 {
   "name": "camera-mcp",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "MCP 服务，提供拍照和录像功能",
   "main": "src/index.js",
   "type": "module",
