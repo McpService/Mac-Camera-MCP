@@ -1,6 +1,6 @@
 {
   "name": "mac-camera-mcp",
-  "version": "3.0.0",
+  "version": "6.6.6",
   "description": "Mac-Camera-MCP (Model Context Protocol) 服务，提供拍照和录像功能。",
   "main": "src/index.js",
   "type": "module",
